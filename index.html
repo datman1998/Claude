@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Offline prompt builder for Grok/Flux and Midjourney. Bilingual EN/NO, no dependencies." />
+  <title>Grokxhat — Prompt Builder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◆</span>
+      <span class="brand-name">Grokxhat</span>
+    </div>
+
+    <div class="header-toggles">
+      <div class="pill-group" role="tablist" aria-label="Output mode">
+        <button class="pill" data-mode="flux" type="button" data-i18n="mode_flux">Flux</button>
+        <button class="pill" data-mode="mj" type="button" data-i18n="mode_mj">Midjourney</button>
+      </div>
+      <div class="pill-group" role="tablist" aria-label="Language">
+        <button class="pill" data-lang="en" type="button">EN</button>
+        <button class="pill" data-lang="no" type="button">NO</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2 data-i18n="subject_heading">Subject</h2>
+      <input id="subject" type="text" autocomplete="off"
+             data-i18n-placeholder="subject_placeholder"
+             placeholder="e.g. a fox in a neon alley" />
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="style_heading">Style</h2>
+      <div class="chips" data-category="style"></div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="lighting_heading">Lighting</h2>
+      <div class="chips" data-category="lighting"></div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="camera_heading">Camera</h2>
+      <div class="chips" data-category="camera"></div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="colors_heading">Colors</h2>
+      <div class="chips" data-category="colors"></div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="mood_heading">Mood</h2>
+      <div class="chips" data-category="mood"></div>
+    </section>
+
+    <section class="card preview-card">
+      <h2 data-i18n="preview_heading">Preview</h2>
+      <textarea id="preview" readonly rows="5" aria-live="polite"></textarea>
+    </section>
+
+    <section class="actions">
+      <button id="build" class="btn btn-primary" type="button" data-i18n="build_btn">Build perfect prompt</button>
+      <button id="randomize" class="btn" type="button" data-i18n="randomize_btn">Randomize</button>
+      <button id="copy" class="btn" type="button" data-i18n="copy_btn">Copy</button>
+      <button id="clear" class="btn btn-ghost" type="button" data-i18n="clear_btn">Clear</button>
+    </section>
+
+    <details class="card tips">
+      <summary data-i18n="tips_heading">Tips &amp; Tricks — preset templates</summary>
+      <div class="templates" id="templates"></div>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n="footer">Built offline. No tracking. No dependencies.</span>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
